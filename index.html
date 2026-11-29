@@ -50,103 +50,12 @@ Error 404 (Not Found)!!1
 fonts.gstatic.com
 
 
-Новые сообщения
-Богданиславий Солеварченко
-Богданиславий Солеварченко
-Team Spirit
-ance(){
-  if (cur < STEPS.length - 1) { cur++; render(); }
-  else {
-    $("rSum").textContent = ans[1]; $("rStage").textContent = ans[2];
-    view("result");
-  }
-}
-$("start").onclick = function(){ cur = 0; view("quiz"); render(); };
-$("back2").onclick = function(){ cur = STEPS.length - 1; view("quiz"); render(); };
-
-function err(t){ var e = $("err"); e.textContent = t; e.style.display = t ? "block" : "none"; }
-$("send").onclick = function(){
-  var name = $("name").value.trim(), phone = $("phone").value.trim();
-  if (name.length < 2) return err("Укажите ваше имя");
-  if (phone.replace(/\D/g,"").length < 11) return err("Укажите телефон полностью, например +7 900 000 00 00");
-  err(""); var b = $("send"); b.disabled = true; b.textContent = "Отправляем…";
-  var payload = {name:name, phone:phone, answers: STEPS.map(function(s,i){return {q:s.q, a:ans[i]}}), page: location.href};
-  fetch("/api/lead", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
-    .then(function(r){ if (!r.ok) throw 0; view("done"); })
-    .catch(function(){ b.disabled = false; b.textContent = "Получить решение по списанию →"; err("Не удалось отправить. Проверьте интернет и попробуйте ещё раз."); });
-};
-</script>
-</body>
-</html>-radiu
-
-
-s:50%}
-.opt.cb .m{border-radius:8px}
-.opt.on{border-color:var(--blue);background:var(--tint)}
-.opt.on .m{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px var(--tint)}
-.opt.cb.on .m{box-shadow:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat}
-.back{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:8px}
-.sum{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0 22px;text-align:left;font-size:16px}
-.sum p{margin:4px 0}
-label{display:block;text-align:left;font-weight:700;margin:0 0 6px;font-size:15px;color:var(--muted)}
-input{width:100%;padding:16px;margin:0 0 16px;background:#fff;color:var(--text);border:2px solid var(--line);border-radius:14px;font:inherit}
-input:focus{border-color:var(--blue);outline:0}
-.err{color:#B3261E;font-size:14px;margin:-8px 0 12px;text-align:left;display:none}
-.hide{display:none}
-prefers-reduced-motion:reduce{*{transition:none!important}}
-</style>
-</head>
-<body>
-<main class="card">
-
-<!-- ЭКРАН 1: ВВОД -->
-<section id="intro" class="pad center">
-  <div class="logo"><img src="logo.svg" alt="Рука помощи" height="44" onerror="this.style.display='none';document.getElementById('lm').style.display='inline-flex'"><span class="logo" id="lm" style="display:none;margin:0"><svg viewBox="0 0 48 48" fill="none" stroke="#4A90D0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14l8-8 9 9-8 8zM45 14l-8-8-9 9 8 8z"/><path d="M16 21l8 8 9-8M20 33l6 6M25 30l6 6"/></svg><i></i><b>РУКА
-ПОМОЩИ</b></span></div>
-  <div class="av"><span>ЗМ</span><img src="zarina.jpg" alt="Зарина Магомедгаджиева" onerror="this.remove()"></div>
-  <div class="name">Зарина Магомедгаджиева</div>
-  <p class="about">Основатель компании «Рука помощи» с 5-летней судебной практикой, которая уже помогла избавиться от долгов более чем 1000 человек на сумму более 400 млн.</p>
-  <h1>Оценка возможностей списания и реструктуризации кредитов и долгов по закону РФ</h1>
-  <p class="get">Что вы получаете за 2 минуты теста:</p>
-  <ul>
-    <li>аудит вашей кредитной нагрузки на предмет списания или реструктуризации долгов</li>
-    <li>подбор конкретного метода по уменьшению расходов на кредиты и долги</li>
-    <li>инструкцию, как защитить себя и близких от звонков по просрочкам</li>
-  </ul>
-  <button class="btn" id="start">Пройти тест →</button>
-  <p class="note">🔒 Бесплатно · конфиденциально · ~2 минуты</p>
-  <p class="legal">Продолжая, вы соглашаетесь с обработкой данных согласно <a href="/privacy.html">Политике конфиденциальности</a>.</p>
-  <div class="contacts">8 (988) 775-04-45 · Ярагского, 98/1, 3 этаж</div>
-</section>
-
-<!-- ЭКРАН 2: ТЕСТ -->
-<section id="quiz" class="hide">
-  <div class="head"><b>Зарина <span>Магомедгаджиева</span></b><span id="step"></span></div>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="pad" id="qbody"></div>
-</section>
-
-<!-- ЭКРАН 3: ФОРМА -->
-<section id="result" class="pad center hide">
-  <div class="av"><span>ЗМ</span><img src="zarina.jpg" alt="" onerror="this.remove()"></div>
-  <div class="name">Зарина Магомедгаджиева</div>
-  <h2 style="margin-top:18px;font-size:20px">Готово! Вот что мы увидели по вашей ситуации:</h2>
-  <div class="sum"><p><b>Сумма долга:</b> <span id="rSum"></span></p><p><b>Стадия долга:</b> <span id="rStage"></span></p></div>
-  <h1 style="margin-top:0;font-size:clamp(24px,7vw,30px)">Куда отправить ваше решение по списанию долгов?</h1>
-  <label for="name">Имя</label>
-  <input id="name" autocomplete="given-name">
-  <label for="phone">Телефон</label>
-  <input id="phone" type="tel" autocomplete="tel" value="+7" inputmode="tel">
+e"><span>Я даю <a href="/consent.html" target="_blank">согласие на обработку персональных данных</a> и ознакомился с <a href="/privacy.html" target="_blank">Политикой</a></span></label>
   <div class="err" id="err"></div>
   <button class="btn" id="send">Получить решение по списанию →</button>
   <p class="note">🔒 Конфиденциально · не передаём третьим лицам</p>
   <button class="back" id="back2">← Назад</button>
-</secti
-SVG namespace
-www.w3.org
-
-
-on>
+</section>
 
 <!-- ЭКРАН 4: СПАСИБО -->
 <section id="done" class="pad center hide">
@@ -192,7 +101,73 @@ function render(){
       if (!s.multi) { b.classList.add("on"); setTimeout(function(){ ans[cur] = s.a[k]; advance(); }, 220); return; }
       var i = sel.indexOf(k);
       if (i > -1) sel.splice(i,1);
-      else { if (k === s.exclusive) sel = []; else if (sel.indexOf(s.exclusive) > -1) sel.splice(sel.indexOf(s.exclusive),1); sel.push(k); }
+      else { if (k === s.exclusive) sel = []; else if (sel.indexOf(s.exclusive) >
+
+
+s:50%}
+.opt.cb .m{border-radius:8px}
+.opt.on{border-color:var(--blue);background:var(--tint)}
+.opt.on .m{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px var(--tint)}
+.opt.cb.on .m{box-shadow:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat}
+.back{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:8px}
+.sum{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0 22px;text-align:left;font-size:16px}
+.sum p{margin:4px 0}
+label{display:block;text-align:left;font-weight:700;margin:0 0 6px;font-size:15px;color:var(--muted)}
+input{width:100%;padding:16px;margin:0 0 16px;background:#fff;color:var(--text);border:2px solid var(--line);border-radius:14px;font:inherit}
+input:focus{border-color:var(--blue);outline:0}
+.err{color:#B3261E;font-size:14px;margin:-8px 0 12px;text-align:left;display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;margin:0 0 14px}.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:#0B3777}.chk a{color:#4A90D0}
+.hide{display:none}
+prefers-reduced-motion:reduce{*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+
+<!-- ЭКРАН 1: ВВОД -->
+<section id="intro" class="pad center">
+  <div class="logo"><img src="logo.svg" alt="Рука помощи" height="44" onerror="this.style.display='none';document.getElementById('lm').style.display='inline-flex'"><span class="logo" id="lm" style="display:none;margin:0"><svg viewBox="0 0 48 48" fill="none" stroke="#4A90D0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14l8-8 9 9-8 8zM45 14l-8-8-9 9 8 8z"/><path d="M16 21l8 8 9-8M20 33l6 6M25 30l6 6"/></svg><i></i><b>РУКА
+ПОМОЩИ</b></span></div>
+  <div class="av"><span>ЗМ</span><img src="zarina.jpg" alt="Зарина Магомедгаджиева" onerror="this.remove()"></div>
+  <div class="name">Зарина Магомедгаджиева</div>
+  <p class="about">Основатель компании «Рука помощи» с 5-летней судебной практикой, которая уже помогла избавиться от долгов более чем 1000 человек на сумму более 400 млн.</p>
+  <h1>Оценка возможностей списания и реструктуризации кредитов и долгов по закону РФ</h1>
+  <p class="get">Что вы получаете за 2 минуты теста:</p>
+  <ul>
+    <li>аудит вашей кредитной нагрузки на предмет списания или реструктуризации долгов</li>
+    <li>подбор конкретного метода по уменьшению расходов на кредиты и долги</li>
+    <li>инструкцию, как защитить себя и близких от звонков по просрочкам</li>
+  </ul>
+  <button class="btn" id="start">Пройти тест →</button>
+  <p class="note">🔒 Бесплатно · конфиденциально · ~2 минуты</p>
+  <p class="legal">Как мы обрабатываем данные — в <a href="/privacy.html">Политике обработки персональных данных</a>.</p>
+  <div class="contacts">8 (988) 775-04-45 · Ярагского, 98/1, 3 этаж</div>
+</section>
+
+<!-- ЭКРАН 2: ТЕСТ -->
+<section id="quiz" class="hide">
+  <div class="head"><b>Зарина <span>Магомедгаджиева</span></b><span id="step"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="pad" id="qbody"></div>
+</section>
+
+<!-- ЭКРАН 3: ФОРМА -->
+<section id="result" class="pad center hide">
+  <div class="av"><span>ЗМ</span><img src="zarina.jpg" alt="" onerror="this.remove()"></div>
+  <div class="name">Зарина Магомедгаджиева</div>
+  <h2 style="margin-top:18px;font-size:20px">Готово! Вот что мы увидели по вашей ситуации:</h2>
+  <div class="sum"><p><b>Сумма долга:</b> <span id="rSum"></span></p><p><b>Стадия долга:</b> <span id="rStage"></span></p></div>
+  <h1 style="margin-top:0;font-size:clamp(24px,7vw,30px)">Куда отправить ваше решение по списанию долгов?</h1>
+  <label for="name">Имя</label>
+  <input id="name" autocomplete="given-name">
+  <label for="phone">Телефон</label>
+  <input id="phone" type="tel" autocomplete="tel" value="+7" inputmode="tel">
+  <label class="chk"><input type="checkbox" id="agre
+SVG namespace
+www.w3.org
+
+
+-1) sel.splice(sel.indexOf(s.exclusive),1); sel.push(k); }
       Array.prototype.forEach.call(opts, function(o){ o.classList.toggle("on", sel.indexOf(+o.dataset.k) > -1) });
       $("next").disabled = !sel.length;
     };
@@ -200,4 +175,28 @@ function render(){
   if ($("next")) $("next").onclick = function(){ ans[cur] = sel.map(function(k){return s.a[k]}); advance(); };
   $("back").onclick = function(){ if (cur) { cur--; render(); } };
 }
-function adv
+function advance(){
+  if (cur < STEPS.length - 1) { cur++; render(); }
+  else {
+    $("rSum").textContent = ans[1]; $("rStage").textContent = ans[2];
+    view("result");
+  }
+}
+$("start").onclick = function(){ cur = 0; view("quiz"); render(); };
+$("back2").onclick = function(){ cur = STEPS.length - 1; view("quiz"); render(); };
+
+function err(t){ var e = $("err"); e.textContent = t; e.style.display = t ? "block" : "none"; }
+$("send").onclick = function(){
+  var name = $("name").value.trim(), phone = $("phone").value.trim();
+  if (name.length < 2) return err("Укажите ваше имя");
+  if (phone.replace(/\D/g,"").length < 11) return err("Укажите телефон полностью, например +7 900 000 00 00");
+  if (!$("agree").checked) return err("Для отправки заявки необходимо дать согласие на обработку персональных данных");
+  err(""); var b = $("send"); b.disabled = true; b.textContent = "Отправляем…";
+  var payload = {name:name, phone:phone, answers: STEPS.map(function(s,i){return {q:s.q, a:ans[i]}}), page: location.href};
+  fetch("/api/lead", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
+    .then(function(r){ if (!r.ok) throw 0; view("done"); })
+    .catch(function(){ b.disabled = false; b.textContent = "Получить решение по списанию →"; err("Не удалось отправить. Проверьте интернет и попробуйте ещё раз."); });
+};
+</script>
+</body>
+</html>-radiu
