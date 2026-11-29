@@ -1,0 +1,419 @@
+"use client";
+
+import { useState } from "react";
+import { Manrope } from "next/font/google";
+
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+});
+
+const questions = [
+  {
+    title: "Какова общая сумма ваших долгов?",
+    subtitle: "Укажите примерную сумму всех кредитов, займов и задолженностей.",
+    options: [
+      "До 300 000 ₽",
+      "От 300 000 до 500 000 ₽",
+      "От 500 000 до 1 000 000 ₽",
+      "Более 1 000 000 ₽",
+    ],
+  },
+  {
+    title: "Сколько кредитов и займов у вас сейчас?",
+    options: ["1 кредит или займ", "2–3", "4–5", "Более 5"],
+  },
+  {
+    title: "Есть ли у вас просрочки по платежам?",
+    options: [
+      "Нет просрочек",
+      "До 3 месяцев",
+      От 3 до 6 месяцев",
+      "Более 6 месяцев",
+    ],
+  },
+  {
+    title: "Какой у вас сейчас доход?",
+    options: [
+      "Официальная зарплата",
+      "Самозанятость / ИП",
+      "Пенсия или пособие",
+      "Нет постоянного дохода",
+    ],
+  },
+  {
+    title: "Есть ли у вас имущество?",
+    options: [
+      "Квартира или дом",
+      "Автомобиль",
+      "Земельный участок",
+      "Нет имущества",
+    ],
+  },
+  {
+    title: "Что вас больше всего беспокоит?",
+    options: [
+      "Звонки кредиторов",
+      "Судебные приставы",
+      "Арест счетов",
+      "Боюсь потерять имущество",
+      "Не могу платить по кредитам",
+    ],
+  },
+];
+
+export default function Home() {
+  const [step, setStep] = useState(-1);
+  const [answers, setAnswers] = useState({});
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const total = questions.length;
+
+  function choose(answer) {
+    setAnswers((prev) => ({ ...prev, [step]: answer }));
+  }
+
+  async function submitLead(e) {
+    e.preventDefault();
+    setSending(true);
+
+    const data = {
+      name,
+      phone,
+      ...Object.fromEntries(
+        questions.map((q, i) => [
+          `Вопрос ${i + 1}: ${q.title}`,
+          answers[i] || "",
+        ])
+      ),
+    };
+
+    try {
+      // Вставьте сюда свой ID Formspree
+      const response = await fetch("https://formspree.io/f/ВАШ_ID", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) throw new Error("Ошибка отправки");
+
+      setSent(true);
+    } catch (error) {
+      alert("Не удалось отправить заявку. Проверьте настройки формы.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  const buttonStyle =
+    "w-full rounded-2xl bg-[#287C78] px-5 py-4 font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#163A4D] hover:shadow-md disabled:opacity-40";
+
+  const cardStyle =
+    "w-full rounded-2xl border p-4 text-left transition-all duration-200";
+
+  return (
+    <main
+      className={`${manrope.className} min-h-screen bg-[#F2F6F8] px-4 py-8 text-[#163A4D] md:py-16`}
+    >
+      <div className="mx-auto max-w-xl">
+
+        {/* HEADER */}
+        <header className="mb-8 text-center">
+          <div className="mb-3 text-xs font-bold tracking-[0.25em] text-[#287C78] uppercase">
+            Рука помощи
+          </div>
+
+          <div className="text-sm text-[#607783]">
+            Юридическая помощь в решении долговых проблем
+          </div>
+        </header>
+
+        <section className="overflow-hidden rounded-[28px] border border-[#E1E9ED] bg-white p-6 shadow-sm md:p-10">
+
+          {/* START SCREEN */}
+          {step === -1 && !sent && (
+            <div className="text-center">
+
+              <div className="mb-5 inline-block rounded-full bg-[#DCEAE8] px-4 py-2 text-sm font-medium text-[#287C78]">
+                Бесплатный юридический тест
+              </div>
+
+              <h1 className="mb-5 text-3xl font-bold leading-tight md:text-4xl">
+                Узнайте, как законно избавиться от долгов
+              </h1>
+
+              <p className="mb-7 leading-relaxed text-[#607783]">
+                Ответьте на несколько вопросов и узнайте, какие
+
+
+решения вашей долговой ситуации могут вам подойти.
+              </p>
+
+              <div className="mb-8 rounded-2xl bg-[#163A4D] p-6 text-left text-white">
+
+                <div className="mb-4 text-xs font-semibold tracking-widest text-[#E3B66D] uppercase">
+                  Ваш эксперт
+                </div>
+
+                <h2 className="mb-3 text-2xl font-bold">
+                  Зарина Магомедгаджиева
+                </h2>
+
+                <p className="mb-4 leading-relaxed text-[#DCEAE8]">
+                  Основатель компании «Рука помощи» с 5-летней судебной практикой
+                </p>
+
+                <div className="h-px bg-[#456273]" />
+
+                <p className="mt-4 leading-relaxed text-[#E3B66D]">
+                  Уже помогла более чем 1000 человек избавиться от долгов
+                  на сумму более 400 млн рублей
+                </p>
+              </div>
+
+              <div className="mb-7 space-y-4 text-left text-sm text-[#607783]">
+
+                <div className="flex gap-3">
+                  <span className="font-bold text-[#287C78]">✓</span>
+                  <span>Узнайте, подходит ли вам процедура списания долгов</span>
+                </div>
+
+                <div className="flex gap-3">
+                  <span className="font-bold text-[#287C78]">✓</span>
+                  <span>Получите предварительную оценку вашей ситуации</span>
+                </div>
+
+                <div className="flex gap-3">
+                  <span className="font-bold text-[#287C78]">✓</span>
+                  <span>Узнайте, какие шаги можно предпринять</span>
+                </div>
+
+              </div>
+
+              <button
+                onClick={() => setStep(0)}
+                className={buttonStyle}
+              >
+                Пройти бесплатный тест
+              </button>
+
+              <p className="mt-4 text-xs text-[#91A3AD]">
+                Всего 6 вопросов · 2 минуты
+              </p>
+            </div>
+          )}
+
+          {/* QUESTIONS */}
+          {step >= 0 && step < total && !sent && (
+            <div>
+
+              {/* PROGRESS */}
+              <div className="mb-8">
+
+                <div className="mb-3 flex justify-between text-sm text-[#607783]">
+                  <span>Вопрос {step + 1} из {total}</span>
+
+                  <span className="font-semibold text-[#287C78]">
+                    {Math.round(((step + 1) / total) * 100)}%
+                  </span>
+                </div>
+
+                <div className="h-2 overflow-hidden rounded-full bg-[#E8EEF1]">
+                  <div
+                    className="h-full rounded-full bg-[#287C78] transition-all duration-500"
+                    style={{
+                      width: `${((step + 1) / total) * 100}%`,
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* QUESTION */}
+              <h2 className="mb-3 text-2xl font-bold leading-snug">
+                {questions[step].title}
+              </h2>
+
+              <p className="mb-6 text-sm leading-relaxed text-[#607783]">
+                {questions[step].subtitle || "Выберите один вариант ответа"}
+              </p>
+
+              {/* ANSWERS */}
+              <div className="space-y-3">
+
+                {questions[step].options.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => choose(option)}
+                    className={`${cardStyle} ${
+                      answers[step] === option
+                        ? "border-[#287C78] bg-[#DCEAE8] shadow-sm"
+                        : "border-[#D9E3E8] bg-white hover:border-[#287C78] hover:bg-[#F2F6F8]"
+                    }`}
+                  >
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="leading-relaxed">{option}</span>
+
+                      <span
+                        className={`h-5 w-5 shrink-0 rounded-full border ${
+                          answers[step] === option
+                            ? "border-[#287C78
+
+
+ена!
+              </h2>
+
+              <p className="leading-relaxed text-[#607783]">
+                Спасибо за ваши ответы. Мы свяжемся с вами
+                для уточнения деталей вашей ситуации.
+              </p>
+
+            </div>
+          )}
+
+        </section>
+
+        {/* FOOTER */}
+        <footer className="mt-6 text-center text-xs leading-relaxed text-[#91A3AD]">
+          Информация носит предварительный характер и не является гарантией
+          списания задолженности. Возможность применения правовых процедур
+          определяется индивидуально.
+        </footer>
+
+      </div>
+    </main>
+  );
+} варианты
+
+
+] bg-[#287C78]"
+                            : "border-[#C8D5DC]"
+                        }`}
+                      />
+                    </span>
+                  </button>
+                ))}
+
+              </div>
+
+              {/* NAVIGATION */}
+              <div className="mt-8 flex gap-3">
+
+                {step > 0 && (
+                  <button
+                    onClick={() => setStep(step - 1)}
+                    className="flex-1 rounded-2xl border border-[#D9E3E8] px-4 py-4 font-medium text-[#163A4D] transition hover:bg-[#F2F6F8]"
+                  >
+                    Назад
+                  </button>
+                )}
+
+                <button
+                  disabled={!answers[step]}
+                  onClick={() => setStep(step + 1)}
+                  className={`${buttonStyle} flex-1`}
+                >
+                  Далее
+                </button>
+
+              </div>
+            </div>
+          )}
+
+          {/* CONTACT FORM */}
+          {step === total && !sent && (
+            <div>
+
+              <div className="mb-8">
+
+                <div className="mb-3 flex justify-between text-sm text-[#607783]">
+                  <span>Последний шаг</span>
+                  <span className="font-semibold text-[#287C78]">100%</span>
+                </div>
+
+                <div className="h-2 rounded-full bg-[#E8EEF1]">
+                  <div className="h-full w-full rounded-full bg-[#287C78]" />
+                </div>
+
+              </div>
+
+              <div className="mb-5 rounded-2xl bg-[#DCEAE8] p-5">
+
+                <h2 className="mb-3 text-2xl font-bold">
+                  Ваш тест пройден!
+                </h2>
+
+                <p className="leading-relaxed text-[#456273]">
+                  Оставьте контакты, чтобы получить предварительный анализ
+                  вашей ситуации.
+                </p>
+
+              </div>
+
+              <form onSubmit={submitLead} className="space-y-4">
+
+                <input
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Ваше имя"
+                  className="w-full rounded-2xl border border-[#D9E3E8] bg-white p-4 text-[#163A4D] outline-none transition focus:border-[#287C78]"
+                />
+
+                <input
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Ваш номер телефона"
+                  type="tel"
+                  className="w-full rounded-2xl border border-[#D9E3E8] bg-white p-4 text-[#163A4D] outline-none transition focus:border-[#287C78]"
+                />
+
+                <label className="flex items-start gap-3 text-xs leading-relaxed text-[#607783]">
+                  <input
+                    type="checkbox"
+                    required
+                    className="mt-1 accent-[#287C78]"
+                  />
+
+                  <span>
+                    Я согласен(а) на обработку персональных данных
+                    и ознакомлен(а) с политикой конфиденциальности.
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className={buttonStyle}
+                >
+                  {sending ? "Отправляем..." : "Получить консультацию"}
+                </button>
+
+              </form>
+
+              <button
+                onClick={() => setStep(step - 1)}
+                className="mt-5 w-full text-sm text-[#607783] transition hover:text-[#287C78]"
+              >
+                ← Назад к ответам
+              </button>
+
+            </div>
+          )}
+
+          {/* SUCCESS SCREEN */}
+          {sent && (
+            <div className="py-10 text-center">
+
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#DCEAE8] text-3xl font-bold text-[#287C78]">
+                ✓
+              </div>
+
+              <h2 className="mb-4 text-2xl font-bold">
+                Заявка отправлена
